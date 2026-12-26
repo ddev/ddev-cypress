@@ -20,7 +20,7 @@ services:
       # Mount the project root to Cypress's project point
       - "${DDEV_APPROOT}:/e2e"
       # Mount DDEV to allow commands
-      - ".:/mnt/ddev_config"
+      - ".:/mnt/ddev_config:ro"
       # Allow X11 forwarding
       - /tmp/.X11-unix:/tmp/.X11-unix
 
