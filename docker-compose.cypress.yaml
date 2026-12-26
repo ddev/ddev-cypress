@@ -17,8 +17,11 @@ services:
       - HOME=/root
 
     volumes:
-      # Mount the project root to Cypress's project point
+      # Mount the project root to Cypress's project point.
+      # Writable, so that Cypress can save screenshots and videos,
+      # except for .ddev, where the service could add hooks that run on the host.
       - "${DDEV_APPROOT}:/e2e"
+      - ".:/e2e/.ddev:ro"
       # Mount DDEV to allow commands
       - ".:/mnt/ddev_config:ro"
       # Allow X11 forwarding
